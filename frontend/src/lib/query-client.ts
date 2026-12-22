@@ -1,0 +1,17 @@
+/**
+ * TanStack Query client: short staleness, no refetch on window focus, no retry on client errors.
+ * Depends on: @tanstack/react-query, lib/api.ApiError.
+ */
+import { QueryClient } from '@tanstack/react-query'
+
+import { ApiError } from './api'
+
+export const queryClient: QueryClient = new QueryClient({
+  defaultOptions: {
+    queries: {
+      staleTime: 30_000,
+      refetchOnWindowFocus: false,
+      retry: (count, error) => !(error instanceof ApiError && error.status < 500) && count < 2,
+    },
+  },
+})

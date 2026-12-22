@@ -1,0 +1,90 @@
+# Release: on a tag like v1.2.3, build the Windows and macOS apps, smoke-test each one,
+# zip them and attach them to a GitHub Release.
+name: release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    strategy:
+      matrix:
+        include:
+          - os: windows-latest
+            label: Windows
+          - os: macos-latest
+            label: macOS
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v7
+      - name: Put the release number into the app
+        shell: bash
+        run: |
+          VERSION="${GITHUB_REF_NAME#v}"
+          sed -i.bak "s/^__version__ = .*/__version__ = \"$VERSION\"/" backend/saarini/__init__.py
+          cat backend/saarini/__init__.py | tail -1
+      - uses: astral-sh/setup-uv@v10.2.0
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - name: Build web app
+        working-directory: frontend
+        run: |
+          npm ci
+          npm run build
+      - name: Build packaged app
+        working-directory: backend
+        run: |
+          uv sync --locked --group build
+          uv run --group build pyinstaller ../packaging/saarini.spec --noconfirm --distpath ../packaging/dist --workpath ../packaging/build
+      - name: Smoke test the built app (Windows)
+        if: runner.os == 'Windows'
+        shell: pwsh
+        env:
+          SAARINI_DATA_DIR: ${{ runner.temp }}\saarini-smoke
+        run: |
+          $p = Start-Process -FilePath "packaging\dist\Saarini\Saarini.exe" -ArgumentList "--smoke-test","--smoke-out","$env:RUNNER_TEMP\smoke.json" -Wait -PassThru
+          if (Test-Path "$env:RUNNER_TEMP\smoke.json") { Get-Content "$env:RUNNER_TEMP\smoke.json" }
+          if ($p.ExitCode -ne 0) { throw "Smoke test failed (exit $($p.ExitCode))" }
+          $env:SAARINI_DATA_DIR = "$env:RUNNER_TEMP\saarini-tools"
+          & "packaging\dist\Saarini\Saarini-Tools.exe" diagnostics --out "$env:RUNNER_TEMP\diag.zip"
+          if ($LASTEXITCODE -ne 0) { throw "Saarini-Tools failed" }
+      - name: Smoke test the built app (macOS)
+        if: runner.os == 'macOS'
+        shell: bash
+        env:
+          SAARINI_DATA_DIR: ${{ runner.temp }}/saarini-smoke
+        run: |
+          packaging/dist/Saarini/Saarini --smoke-test --smoke-out "$RUNNER_TEMP/smoke.json" || { cat "$RUNNER_TEMP/smoke.json" || true; exit 1; }
+          cat "$RUNNER_TEMP/smoke.json"
+      - name: Zip
+        shell: bash
+        run: |
+          VERSION="${GITHUB_REF_NAME#v}"
+          cd packaging/dist
+          if [ "$RUNNER_OS" = "Windows" ]; then
+            7z a "../../Saarini-${{ matrix.label }}-${VERSION}.zip" Saarini
+          else
+            ditto -c -k --keepParent Saarini "../../Saarini-${{ matrix.label }}-${VERSION}.zip"
+          fi
+      - name: Windows installer
+        if: runner.os == 'Windows'
+        shell: pwsh
+        run: |
+          choco install innosetup -y --no-progress
+          $version = $env:GITHUB_REF_NAME.TrimStart("v")
+          & "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe" "/DAppVersion=$version" packaging\installer.iss
+          if ($LASTEXITCODE -ne 0) { throw "Inno Setup failed" }
+          Move-Item "packaging\dist-installer\Saarini-Setup-$version.exe" .
+      - uses: softprops/action-gh-release@v3
+        with:
+          files: |
+            Saarini-*.zip
+            Saarini-Setup-*.exe
+          generate_release_notes: true

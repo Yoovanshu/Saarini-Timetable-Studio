@@ -1,0 +1,80 @@
+# Windows build only, as cheaply as possible: one Windows job, no macOS, no test suite (the full
+# suite runs in ci.yml and on the Mac). It builds the web app and the program, runs the built
+# program's own self-test, zips it, makes the installer and uploads both as a workflow artifact.
+#
+# Start it by pushing the branch `windows-build` (or Actions > windows-build > Run workflow once this
+# file is on the default branch). Windows minutes count twice on a private repository, so this is
+# about 15 billable minutes per run. Download the result:
+#   gh run download <run id> --dir <folder>
+name: windows-build
+
+on:
+  push:
+    branches: [windows-build]
+  workflow_dispatch:
+
+concurrency:
+  group: windows-build
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: windows-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - name: Version
+        id: v
+        shell: bash
+        run: |
+          VERSION=$(sed -n 's/^__version__ = "\(.*\)"/\1/p' backend/saarini/__init__.py)
+          echo "version=$VERSION" >> "$GITHUB_OUTPUT"
+          echo "Building Saarini $VERSION"
+      - uses: astral-sh/setup-uv@v10.2.0
+        with:
+          enable-cache: true
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - name: Build web app
+        working-directory: frontend
+        run: |
+          npm ci
+          npm run build
+      - name: Build packaged app
+        working-directory: backend
+        run: |
+          uv sync --locked --group build
+          uv run --group build pyinstaller ../packaging/saarini.spec --noconfirm --distpath ../packaging/dist --workpath ../packaging/build
+      - name: Self-test the built app
+        shell: pwsh
+        env:
+          SAARINI_DATA_DIR: ${{ runner.temp }}\saarini-smoke
+        run: |
+          $p = Start-Process -FilePath "packaging\dist\Saarini\Saarini.exe" -ArgumentList "--smoke-test","--smoke-out","$env:RUNNER_TEMP\smoke.json" -Wait -PassThru
+          if (Test-Path "$env:RUNNER_TEMP\smoke.json") { Get-Content "$env:RUNNER_TEMP\smoke.json" }
+          if ($p.ExitCode -ne 0) { throw "Self-test failed (exit $($p.ExitCode))" }
+          $env:SAARINI_DATA_DIR = "$env:RUNNER_TEMP\saarini-tools"
+          & "packaging\dist\Saarini\Saarini-Tools.exe" diagnostics --out "$env:RUNNER_TEMP\diag.zip"
+          if ($LASTEXITCODE -ne 0) { throw "Saarini-Tools failed" }
+      - name: Zip
+        shell: bash
+        run: |
+          cd packaging/dist
+          7z a "../../Saarini-Windows-${{ steps.v.outputs.version }}.zip" Saarini
+      - name: Installer
+        shell: pwsh
+        run: |
+          if (-not (Test-Path "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe")) { choco install innosetup -y --no-progress }
+          & "${env:ProgramFiles(x86)}\Inno Setup 6\ISCC.exe" "/DAppVersion=${{ steps.v.outputs.version }}" packaging\installer.iss
+          if ($LASTEXITCODE -ne 0) { throw "Inno Setup failed" }
+          Move-Item "packaging\dist-installer\Saarini-Setup-${{ steps.v.outputs.version }}.exe" .
+      - uses: actions/upload-artifact@v7
+        with:
+          name: saarini-windows-${{ steps.v.outputs.version }}
+          path: |
+            Saarini-Windows-*.zip
+            Saarini-Setup-*.exe
+          retention-days: 14

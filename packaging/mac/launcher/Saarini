@@ -1,0 +1,67 @@
+#!/bin/bash
+# Saarini.app: the double-click door to Saarini.
+#
+# It does no real work. It finds the project folder that sits next to this app and runs
+# scripts/mac/start_saarini.command in a Terminal window, so you can see Saarini is running
+# and close that window to stop it. If Saarini is already running it just opens it in the browser.
+# It needs nothing but macOS, and it finds the project folder afresh every time, so moving or
+# renaming the workspace folder never breaks it. (If the project folder itself is renamed, or the app
+# is moved away from it, it asks once where the project is and remembers.) A short diary of what it did is kept in
+# ~/Library/Application Support/Saarini-Launcher/launcher.log (useful if "nothing happened").
+
+APP="$(cd "$(dirname "$0")/../.." && pwd -P)"       # this .app
+FOLDER="$(dirname "$APP")"                          # the folder it sits in
+STATE="$HOME/Library/Application Support/Saarini-Launcher"
+DATA="${SAARINI_DATA_DIR:-$HOME/Library/Application Support/Saarini}"
+START="scripts/mac/start_saarini.command"
+LOG="$STATE/launcher.log"
+
+note() {
+  mkdir -p "$STATE" 2>/dev/null
+  if [ -f "$LOG" ] && [ "$(wc -c < "$LOG" 2>/dev/null || echo 0)" -gt 100000 ]; then
+    tail -n 200 "$LOG" > "$LOG.tmp" 2>/dev/null && mv "$LOG.tmp" "$LOG" 2>/dev/null
+  fi
+  printf '%s %s\n' "$(date '+%Y-%m-%d %H:%M:%S')" "$*" >> "$LOG" 2>/dev/null
+}
+note "started from $APP"
+
+# 1. Already running? Just show it.
+port="$(sed -n 's/.*"port": *\([0-9][0-9]*\).*/\1/p' "$DATA/running.json" 2>/dev/null | head -1)"
+if [ -n "$port" ] && /usr/bin/curl -sf -m 2 "http://127.0.0.1:$port/api/health" >/dev/null 2>&1; then
+  note "Saarini is already running on port $port: opening the browser"
+  /usr/bin/open "http://127.0.0.1:$port/"
+  exit $?
+fi
+
+# 2. Find the project folder. macOS lets a double-click app CHECK a path it knows but not LIST a
+#    folder on the Desktop, so look for the usual names instead of searching: next to this app,
+#    then the place remembered last time.
+PROJECT=""
+for name in "Project-Files" "Project Files" "Saarini-Project" "Saarini"; do
+  if [ -f "$FOLDER/$name/$START" ]; then PROJECT="$FOLDER/$name"; break; fi
+done
+if [ -z "$PROJECT" ] && [ -f "$FOLDER/$START" ]; then PROJECT="$FOLDER"; fi
+if [ -z "$PROJECT" ] && [ -f "$STATE/project-path" ]; then
+  remembered="$(head -1 "$STATE/project-path")"
+  if [ -f "$remembered/$START" ]; then PROJECT="$remembered"; fi
+fi
+
+# 3. Still not found: ask once.
+if [ -z "$PROJECT" ]; then
+  note "project folder not found next to the app: asking"
+  PROJECT="$(/usr/bin/osascript -e 'POSIX path of (choose folder with prompt "Saarini could not find its project folder. Please choose the folder called Project-Files (the one that contains the folders backend and frontend).")' 2>/dev/null)"
+  PROJECT="${PROJECT%/}"
+  if [ -z "$PROJECT" ] || [ ! -f "$PROJECT/$START" ]; then
+    note "no valid folder chosen: giving up"
+    /usr/bin/osascript -e 'display alert "Saarini" message "That folder does not look like the Saarini project folder, so Saarini was not started."' >/dev/null 2>&1
+    exit 1
+  fi
+fi
+
+note "project folder: $PROJECT"
+printf '%s\n' "$PROJECT" > "$STATE/project-path" 2>/dev/null
+chmod +x "$PROJECT/$START" 2>/dev/null
+/usr/bin/open -a Terminal "$PROJECT/$START"
+rc=$?
+note "asked Terminal to run $START (exit $rc)"
+exit $rc

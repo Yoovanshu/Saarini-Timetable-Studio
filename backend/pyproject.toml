@@ -1,0 +1,75 @@
+[project]
+name = "saarini"
+version = "0.1.0"
+description = "Saarini: Timetable Studio. Offline-first timetable generator for a university department."
+requires-python = ">=3.12,<3.15"
+dependencies = [
+    "alembic>=1.20.0",
+    "argon2-cffi>=25.1.0",
+    "fastapi>=0.142.2",
+    "openpyxl>=3.1.5",
+    "ortools>=9.15.6755",
+    "platformdirs>=4.12.2",
+    "pydantic>=2.13.5",
+    "python-calamine>=0.8.2",
+    "python-multipart>=0.0.32",
+    "rapidfuzz>=3.14.6",
+    "reportlab>=5.0.1",
+    "sqlalchemy>=2.1.1",
+    "uvicorn[standard]>=0.54.0",
+]
+
+[project.scripts]
+saarini = "saarini.cli:main"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["saarini"]
+
+[dependency-groups]
+build = [
+    "pillow>=12.3.0",
+    "pyinstaller>=6.22.3",
+    "pystray>=0.19.5",
+]
+dev = [
+    "brotli>=1.2.0",
+    "fonttools>=4.66.1",
+    "httpx>=0.28.1",
+    "hypothesis>=6.168.3",
+    "pypdf>=6.19.0",
+    "pyright>=1.1.414",
+    "pytest>=9.1.1",
+    "pytest-timeout>=2.4.0",
+    "ruff>=0.16.9",
+]
+
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "B", "UP", "SIM", "RUF"]
+ignore = ["RUF001", "RUF002", "RUF003", "B008", "E501"]
+
+[tool.ruff.lint.per-file-ignores]
+"saarini/db/migrations/versions/*" = ["E501"]
+
+[tool.pyright]
+include = ["saarini", "tests"]
+pythonVersion = "3.12"
+typeCheckingMode = "standard"
+reportMissingTypeStubs = false
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+timeout = 300
+addopts = "-q"
+filterwarnings = [
+    "ignore::DeprecationWarning:starlette.*",
+    "ignore:Using `httpx`",
+    "ignore:Bitwise inversion:DeprecationWarning",
+]

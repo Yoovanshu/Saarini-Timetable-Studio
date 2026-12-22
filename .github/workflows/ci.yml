@@ -1,0 +1,135 @@
+# CI: lint, type checks and tests on Linux and Windows for every push and PR (and macOS when run by
+# hand: Actions > ci > Run workflow). The `package` job builds the Windows app (and macOS when run by
+# hand) and runs the packaged smoke test (health check + a tiny CP-SAT solve), then uploads it.
+#
+# Why macOS only by hand: on a private repository macOS minutes count ten times and Windows twice
+# against the free monthly quota. Every push ran all of it (about 95 billable minutes) and the quota
+# ran out on 7 October 2026 ("The job was not started because ... spending limit"). Tag pushes are
+# skipped here because release.yml builds and smoke-tests both apps itself (the commit already
+# passed CI on main).
+name: ci
+
+on:
+  push:
+    branches-ignore: [windows-build]  # that branch only builds the Windows app (windows-build.yml)
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: ${{ fromJSON(github.event_name == 'workflow_dispatch' && '["ubuntu-latest","windows-latest","macos-latest"]' || '["ubuntu-latest","windows-latest"]') }}
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10.2.0
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - name: Backend lint and types
+        working-directory: backend
+        run: |
+          uv sync --locked --group build
+          uv run ruff check .
+          uv run ruff format --check .
+          uv run pyright
+      - name: Backend tests
+        working-directory: backend
+        run: uv run pytest
+      - name: Solver benchmark (small scale; fails on any clash)
+        if: runner.os == 'Linux'
+        working-directory: backend
+        run: uv run saarini bench --scale small --budget 20
+      - name: Frontend install, lint, types, unit tests, build
+        working-directory: frontend
+        run: |
+          npm ci
+          npm run lint
+          npm run format:check
+          npm run typecheck
+          npm run test
+          npm run build
+
+  e2e:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10.2.0
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - name: Install
+        run: |
+          cd backend && uv sync --locked --group build && cd ..
+          cd frontend && npm ci && npx playwright install --with-deps chromium
+      - name: Build and run end-to-end tests
+        working-directory: frontend
+        run: |
+          npm run build
+          npm run e2e
+      - uses: actions/upload-artifact@v7
+        if: failure()
+        with:
+          name: playwright-report
+          path: frontend/playwright-report
+
+  package:
+    needs: test
+    strategy:
+      fail-fast: false
+      matrix:
+        os: ${{ fromJSON(github.event_name == 'workflow_dispatch' && '["windows-latest","macos-latest"]' || '["windows-latest"]') }}
+    runs-on: ${{ matrix.os }}
+    steps:
+      - uses: actions/checkout@v7
+      - uses: astral-sh/setup-uv@v10.2.0
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 24
+          cache: npm
+          cache-dependency-path: frontend/package-lock.json
+      - name: Build web app
+        working-directory: frontend
+        run: |
+          npm ci
+          npm run build
+      - name: Build packaged app
+        working-directory: backend
+        run: |
+          uv sync --locked --group build
+          uv run --group build pyinstaller ../packaging/saarini.spec --noconfirm --distpath ../packaging/dist --workpath ../packaging/build
+      - name: Smoke test the built app (Windows)
+        if: runner.os == 'Windows'
+        shell: pwsh
+        env:
+          SAARINI_DATA_DIR: ${{ runner.temp }}\saarini-smoke
+        run: |
+          $p = Start-Process -FilePath "packaging\dist\Saarini\Saarini.exe" -ArgumentList "--smoke-test","--smoke-out","$env:RUNNER_TEMP\smoke.json" -Wait -PassThru
+          if (Test-Path "$env:RUNNER_TEMP\smoke.json") { Get-Content "$env:RUNNER_TEMP\smoke.json" }
+          if ($p.ExitCode -ne 0) { throw "Smoke test failed (exit $($p.ExitCode))" }
+          $env:SAARINI_DATA_DIR = "$env:RUNNER_TEMP\saarini-tools"
+          & "packaging\dist\Saarini\Saarini-Tools.exe" diagnostics --out "$env:RUNNER_TEMP\diag.zip"
+          if ($LASTEXITCODE -ne 0) { throw "Saarini-Tools failed" }
+      - name: Smoke test the built app (macOS)
+        if: runner.os == 'macOS'
+        shell: bash
+        env:
+          SAARINI_DATA_DIR: ${{ runner.temp }}/saarini-smoke
+        run: |
+          packaging/dist/Saarini/Saarini --smoke-test --smoke-out "$RUNNER_TEMP/smoke.json" || { cat "$RUNNER_TEMP/smoke.json" || true; exit 1; }
+          cat "$RUNNER_TEMP/smoke.json"
+      - uses: actions/upload-artifact@v7
+        with:
+          name: Saarini-${{ runner.os }}
+          path: packaging/dist/Saarini
+          retention-days: 14

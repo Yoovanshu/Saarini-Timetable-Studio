@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024" role="img" aria-label="Saarini">
+  <title>Saarini</title>
+  <rect width="1024" height="1024" rx="204.80" fill="#0b57d0"/>
+  <rect x="204.80" y="204.80" width="119.04" height="174.08" rx="30.72" fill="#ffffff"/>
+  <rect x="369.92" y="204.80" width="119.04" height="174.08" rx="30.72" fill="#ffffff"/>
+  <rect x="535.04" y="204.80" width="119.04" height="174.08" rx="30.72" fill="#4f86dd"/>
+  <rect x="700.16" y="204.80" width="119.04" height="174.08" rx="30.72" fill="#4f86dd"/>
+  <rect x="204.80" y="424.96" width="119.04" height="174.08" rx="30.72" fill="#4f86dd"/>
+  <rect x="369.92" y="424.96" width="119.04" height="174.08" rx="30.72" fill="#4f86dd"/>
+  <rect x="535.04" y="424.96" width="119.04" height="174.08" rx="30.72" fill="#ffffff"/>
+  <rect x="700.16" y="424.96" width="119.04" height="174.08" rx="30.72" fill="#ffffff"/>
+  <rect x="204.80" y="645.12" width="119.04" height="174.08" rx="30.72" fill="#4f86dd"/>
+  <rect x="369.92" y="645.12" width="119.04" height="174.08" rx="30.72" fill="#ffffff"/>
+  <rect x="535.04" y="645.12" width="119.04" height="174.08" rx="30.72" fill="#ffffff"/>
+  <rect x="700.16" y="645.12" width="119.04" height="174.08" rx="30.72" fill="#4f86dd"/>
+</svg>

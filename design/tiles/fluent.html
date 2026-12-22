@@ -1,0 +1,497 @@
+<!doctype html>
+<html lang="en-IN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=1366">
+<title>Saarini style tile: Fluent</title>
+<style>
+@font-face { font-family: 'Open Sans'; src: url('../fonts/open-sans-latin-wght-normal.woff2') format('woff2'); font-weight: 300 800; font-style: normal; font-display: swap; }
+@font-face { font-family: 'Noto Sans Devanagari'; src: url('../fonts/noto-sans-devanagari-devanagari-wght-normal.woff2') format('woff2'); font-weight: 100 900; font-style: normal; font-display: swap; }
+:root {
+  --n-50: oklch(98.5% 0.000 0.0);
+  --p-50: oklch(97.5% 0.012 251.6);
+  --a-50: oklch(97.5% 0.023 198.6);
+  --n-100: oklch(97.0% 0.000 0.0);
+  --p-100: oklch(94.5% 0.027 251.6);
+  --a-100: oklch(94.5% 0.037 198.6);
+  --n-200: oklch(94.0% 0.000 0.0);
+  --p-200: oklch(89.0% 0.055 251.6);
+  --a-200: oklch(89.0% 0.056 198.6);
+  --n-300: oklch(86.1% 0.000 0.0);
+  --p-300: oklch(81.0% 0.099 251.6);
+  --a-300: oklch(81.0% 0.075 198.6);
+  --n-400: oklch(79.8% 0.000 0.0);
+  --p-400: oklch(71.0% 0.142 251.6);
+  --a-400: oklch(71.0% 0.089 198.6);
+  --n-500: oklch(63.3% 0.000 0.0);
+  --p-500: oklch(61.0% 0.149 251.6);
+  --a-500: oklch(61.0% 0.094 198.6);
+  --n-600: oklch(54.5% 0.000 0.0);
+  --p-600: oklch(52.6% 0.149 251.6);
+  --a-600: oklch(55.4% 0.094 198.6);
+  --n-700: oklch(49.3% 0.000 0.0);
+  --p-700: oklch(46.0% 0.136 251.6);
+  --a-700: oklch(46.0% 0.078 198.6);
+  --n-800: oklch(37.9% 0.000 0.0);
+  --p-800: oklch(39.0% 0.116 251.6);
+  --a-800: oklch(39.0% 0.066 198.6);
+  --n-900: oklch(26.0% 0.000 0.0);
+  --p-900: oklch(31.0% 0.092 251.6);
+  --a-900: oklch(31.0% 0.053 198.6);
+  --n-950: oklch(19.1% 0.000 0.0);
+  --p-950: oklch(24.0% 0.072 251.6);
+  --a-950: oklch(24.0% 0.041 198.6);
+  --bg: oklch(97.0% 0.000 0.0);
+  --surface: oklch(100.0% 0.000 0.0);
+  --surface-2: oklch(98.5% 0.000 0.0);
+  --surface-3: oklch(94.0% 0.000 0.0);
+  --border: oklch(90.7% 0.000 0.0);
+  --border-strong: oklch(86.1% 0.000 0.0);
+  --border-input: oklch(61.7% 0.000 0.0);
+  --text: oklch(26.0% 0.000 0.0);
+  --text-muted: oklch(37.9% 0.000 0.0);
+  --text-subtle: oklch(49.3% 0.000 0.0);
+  --primary: oklch(52.6% 0.149 251.6);
+  --primary-hover: oklch(47.6% 0.131 251.4);
+  --primary-fg: oklch(100.0% 0.000 0.0);
+  --primary-tint: oklch(96.1% 0.015 251.2);
+  --primary-tint-strong: oklch(91.0% 0.038 249.5);
+  --primary-border: oklch(81.2% 0.090 250.9);
+  --primary-text: oklch(47.6% 0.131 251.4);
+  --focus: oklch(52.6% 0.149 251.6);
+  --accent: oklch(55.4% 0.094 198.6);
+  --accent-fg: oklch(100.0% 0.000 0.0);
+  --accent-tint: oklch(95.9% 0.016 196.9);
+  --accent-tint-strong: oklch(90.9% 0.037 198.7);
+  --accent-border: oklch(79.1% 0.075 199.0);
+  --accent-text: oklch(48.3% 0.082 199.3);
+  --ink: oklch(26.0% 0.000 0.0);
+  --rule: oklch(90.7% 0.000 0.0);
+  --rule-strong: oklch(86.1% 0.000 0.0);
+  --clash: oklch(46.0% 0.188 27.0);
+  --clash-text: oklch(47.0% 0.170 27.0);
+  --clash-tint: oklch(97.2% 0.011 10.3);
+  --clash-border: oklch(80.8% 0.078 12.9);
+  --warning: oklch(65.0% 0.130 72.0);
+  --warning-text: oklch(47.0% 0.095 68.0);
+  --warning-tint: oklch(97.2% 0.039 92.0);
+  --warning-border: oklch(80.0% 0.110 85.0);
+  --success: oklch(53.0% 0.130 152.0);
+  --success-text: oklch(44.0% 0.100 152.0);
+  --success-tint: oklch(97.6% 0.015 145.5);
+  --success-border: oklch(82.8% 0.098 144.6);
+  --locked: oklch(49.3% 0.000 0.0);
+  --locked-tint: oklch(97.0% 0.000 0.0);
+  --locked-text: oklch(37.9% 0.000 0.0);
+  --pinned: oklch(34.1% 0.078 246.1);
+  --pinned-tint: oklch(96.1% 0.015 251.2);
+  --pinned-text: oklch(34.1% 0.078 246.1);
+  --size-small-bg: oklch(95.5% 0.022 251.6);
+  --size-small-fg: oklch(38.0% 0.090 251.6);
+  --size-medium-bg: oklch(88.5% 0.058 251.6);
+  --size-medium-fg: oklch(33.0% 0.090 251.6);
+  --size-mediumhigh-bg: oklch(77.0% 0.095 251.6);
+  --size-mediumhigh-fg: oklch(24.0% 0.072 251.6);
+  --size-max-bg: oklch(47.0% 0.130 251.6);
+  --size-max-fg: oklch(99.5% 0.002 251.6);
+  --avail-preferred-bg: oklch(92.5% 0.070 152.0);
+  --avail-preferred-fg: oklch(38.0% 0.090 152.0);
+  --avail-neutral-bg: oklch(100.0% 0.000 0.0);
+  --avail-neutral-fg: oklch(49.3% 0.000 0.0);
+  --avail-avoid-bg: oklch(93.5% 0.075 88.0);
+  --avail-avoid-fg: oklch(42.0% 0.090 70.0);
+  --avail-avoid-hatch: oklch(80.0% 0.110 85.0);
+  --avail-unavailable-bg: oklch(86.1% 0.000 0.0);
+  --avail-unavailable-fg: oklch(19.1% 0.000 0.0);
+  --avail-unavailable-hatch: oklch(63.3% 0.000 0.0);
+  --cat-1: oklch(58.0% 0.160 250.0);
+  --cat-1-tint: oklch(95.5% 0.022 250.0);
+  --cat-1-text: oklch(37.0% 0.085 250.0);
+  --cat-2: oklch(42.0% 0.106 125.0);
+  --cat-2-tint: oklch(95.5% 0.040 125.0);
+  --cat-2-text: oklch(37.0% 0.085 125.0);
+  --cat-3: oklch(42.0% 0.160 280.0);
+  --cat-3-tint: oklch(95.5% 0.022 280.0);
+  --cat-3-text: oklch(37.0% 0.085 280.0);
+  --cat-4: oklch(42.0% 0.072 195.0);
+  --cat-4-tint: oklch(95.5% 0.040 195.0);
+  --cat-4-text: oklch(37.0% 0.063 195.0);
+  --cat-5: oklch(58.0% 0.131 160.0);
+  --cat-5-tint: oklch(95.5% 0.040 160.0);
+  --cat-5-text: oklch(37.0% 0.084 160.0);
+  --cat-6: oklch(58.0% 0.160 305.0);
+  --cat-6-tint: oklch(95.5% 0.027 305.0);
+  --cat-6-text: oklch(37.0% 0.085 305.0);
+  --cat-7: oklch(58.0% 0.106 220.0);
+  --cat-7-tint: oklch(95.5% 0.032 220.0);
+  --cat-7-text: oklch(37.0% 0.068 220.0);
+  --cat-8: oklch(58.0% 0.153 50.0);
+  --cat-8-tint: oklch(95.5% 0.025 50.0);
+  --cat-8-text: oklch(37.0% 0.085 50.0);
+  --cat-9: oklch(42.0% 0.160 328.0);
+  --cat-9-tint: oklch(95.5% 0.038 328.0);
+  --cat-9-text: oklch(37.0% 0.085 328.0);
+  --cat-10: oklch(58.0% 0.160 352.0);
+  --cat-10-tint: oklch(95.5% 0.026 352.0);
+  --cat-10-text: oklch(37.0% 0.085 352.0);
+  --cat-11: oklch(58.0% 0.160 26.0);
+  --cat-11-tint: oklch(95.5% 0.022 26.0);
+  --cat-11-text: oklch(37.0% 0.085 26.0);
+  --cat-12: oklch(58.0% 0.120 80.0);
+  --cat-12-tint: oklch(95.5% 0.040 80.0);
+  --cat-12-text: oklch(37.0% 0.077 80.0);
+  --font-display: 'Open Sans', system-ui, sans-serif;
+  --font-body: 'Open Sans', system-ui, sans-serif;
+  --font-dense: 'Open Sans', system-ui, sans-serif;
+  --font-deva: 'Noto Sans Devanagari', sans-serif;
+  --display-weight: 600;
+  --display-tracking: -0.01em;
+  --body-size: 14px;
+  --card-size: 12px;
+  --r-panel: 8px;
+  --r-card: 4px;
+  --r-input: 4px;
+  --r-chip: 4px;
+  --shadow: 0 0 2px oklch(0 0 0 / 0.12), 0 2px 4px oklch(0 0 0 / 0.1);
+}
+
+* { box-sizing: border-box; }
+html { background: var(--bg); }
+body { margin: 0; font-family: var(--font-body); font-size: var(--body-size); color: var(--text);
+  background: var(--bg); line-height: 1.45; font-variant-numeric: tabular-nums;
+  -webkit-font-smoothing: antialiased; }
+.i { flex: none; vertical-align: -2px; }
+h1, h2, h3 { font-family: var(--font-display); font-weight: var(--display-weight);
+  letter-spacing: var(--display-tracking); margin: 0; color: var(--ink); }
+.page { width: 1366px; padding: 28px 32px 40px; }
+.intro { display: grid; grid-template-columns: 1fr 420px; gap: 40px; align-items: end;
+  padding-bottom: 22px; margin-bottom: 22px; border-bottom: 1px solid var(--border); }
+.intro h1 { font-size: 44px; line-height: 1.05; }
+.intro .concept { font-size: 18px; color: var(--text); margin: 10px 0 6px; max-width: 64ch; }
+.intro .story { color: var(--text-muted); margin: 0; max-width: 78ch; }
+.fontpair { background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-panel);
+  padding: 14px 16px; }
+.fontpair .wordmark { display: flex; align-items: baseline; gap: 10px; }
+.fontpair .wordmark b { font-family: var(--font-display); font-weight: var(--display-weight);
+  font-size: 28px; color: var(--ink); letter-spacing: var(--display-tracking); }
+.fontpair .wordmark span { font-family: var(--font-deva); font-weight: 700; font-size: 22px; color: var(--primary-text); }
+.fontpair dl { display: grid; grid-template-columns: auto 1fr; gap: 2px 12px; margin: 10px 0 0; font-size: 13px; }
+.fontpair dt { color: var(--text-muted); }
+.fontpair dd { margin: 0; }
+.layout { display: grid; grid-template-columns: minmax(0, 1fr) 330px; gap: 22px; }
+.panel { background: var(--surface); border: 1px solid var(--border); border-radius: var(--r-panel); }
+.panel-h { display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 12px 16px; border-bottom: 1px solid var(--border); }
+.panel-h h2 { font-size: 17px; }
+.muted { color: var(--text-muted); }
+.subtle { color: var(--text-subtle); font-size: 13px; }
+
+/* app frame */
+.app { display: grid; grid-template-columns: 172px minmax(0, 1fr); overflow: hidden; }
+.side { background: var(--surface-2); border-right: 1px solid var(--border); padding: 14px 10px; font-size: 13.5px; }
+.side .brand { display: flex; align-items: baseline; gap: 6px; padding: 2px 8px 14px; }
+.side .brand b { font-family: var(--font-display); font-weight: var(--display-weight); font-size: 19px; color: var(--ink); }
+.side .brand span { font-family: var(--font-deva); font-weight: 700; font-size: 14px; color: var(--primary-text); }
+.nav { display: flex; align-items: center; gap: 9px; padding: 6px 8px; border-radius: var(--r-input); color: var(--text-muted); }
+.nav.on { background: var(--primary-tint-strong); color: var(--primary-text); font-weight: 600; }
+.main { min-width: 0; }
+.topbar { display: flex; align-items: center; gap: 10px; padding: 10px 14px; border-bottom: 1px solid var(--border); }
+.term { display: inline-flex; align-items: center; gap: 6px; padding: 6px 10px; border: 1px solid var(--border-input);
+  border-radius: var(--r-input); background: var(--surface); font-size: 13.5px; }
+.search { flex: 1; min-width: 0; white-space: nowrap; display: flex; align-items: center; gap: 8px; padding: 6px 10px; color: var(--text-subtle);
+  background: var(--surface-2); border-radius: var(--r-input); font-size: 13.5px; }
+.kbd { font-size: 11.5px; padding: 1px 5px; border: 1px solid var(--border-strong); border-radius: 4px; color: var(--text-muted); background: var(--surface); }
+.btn { display: inline-flex; align-items: center; gap: 7px; padding: 7px 13px; border-radius: var(--r-input);
+  font: 600 13.5px var(--font-body); border: 1px solid transparent; cursor: pointer; white-space: nowrap; }
+.btn-primary { background: var(--primary); color: var(--primary-fg); }
+.btn-secondary { background: var(--surface); color: var(--text); border-color: var(--border-input); }
+.btn-ghost { background: transparent; color: var(--primary-text); }
+.btn-danger { background: var(--surface); color: var(--clash-text); border-color: var(--clash-border); }
+.btn-disabled { background: var(--surface-2); color: var(--text-subtle); border-color: var(--border); }
+.btn-focus { outline: 2px solid var(--focus); outline-offset: 2px; }
+.wstrip { display: flex; align-items: center; gap: 8px; padding: 10px 14px; border-bottom: 1px solid var(--border); }
+.days { display: inline-flex; gap: 2px; padding: 2px; background: var(--surface-2); border-radius: var(--r-input); }
+.day { padding: 4px 11px; border-radius: calc(var(--r-input) - 2px); font-size: 13px; color: var(--text-muted); }
+.day.on { background: var(--surface); color: var(--text); font-weight: 600; box-shadow: 0 0 0 1px var(--border); }
+.chip { display: inline-flex; align-items: center; gap: 5px; padding: 2px 9px; border-radius: var(--r-chip);
+  font-size: 12.5px; border: 1px solid var(--border); background: var(--surface); color: var(--text-muted); }
+.chip .sw { width: 8px; height: 8px; border-radius: 2px; }
+.chip.on { border-color: var(--primary-border); background: var(--primary-tint); color: var(--primary-text); }
+
+/* day grid */
+.grid { display: grid; grid-template-columns: 124px repeat(2, minmax(0, 1fr)) 6px repeat(2, minmax(0, 1fr)) 24px repeat(2, minmax(0, 1fr));
+  font-size: var(--card-size); }
+.gh { padding: 8px 8px 7px; border-bottom: 1px solid var(--border-strong); background: var(--surface); }
+.gh b { display: block; font-size: 12.5px; color: var(--text); }
+.gh span { color: var(--text-subtle); font-size: 12px; }
+.brk { background: var(--surface-2); border-left: 1px solid var(--border); border-right: 1px solid var(--border); }
+.lunch { background: repeating-linear-gradient(135deg, var(--surface-2) 0 6px, var(--surface-3) 6px 7px);
+  border-left: 1px solid var(--border); border-right: 1px solid var(--border); }
+.lunch-h { writing-mode: vertical-rl; transform: rotate(180deg); font-size: 11.5px; color: var(--text-muted);
+  display: flex; align-items: center; justify-content: center; border-bottom: 1px solid var(--border-strong); }
+.bld { grid-column: 1 / -1; display: flex; align-items: center; gap: 8px; padding: 6px 10px;
+  background: var(--surface-2); color: var(--text-muted); font-size: 12.5px; font-weight: 600;
+  border-bottom: 1px solid var(--border); }
+.hall { padding: 8px 10px; border-bottom: 1px solid var(--border); border-right: 1px solid var(--border);
+  display: flex; flex-direction: column; gap: 4px; justify-content: center; }
+.hall b { font-size: 13px; }
+.hall .top { display: flex; align-items: baseline; justify-content: space-between; gap: 6px; }
+.hall .top span { color: var(--text-muted); font-size: 12px; white-space: nowrap; }
+.hall .size { align-self: flex-start; }
+.cell { border-bottom: 1px solid var(--border); border-right: 1px solid var(--rule); padding: 4px; min-height: 76px; position: relative; min-width: 0; }
+.cell.unav { background: repeating-linear-gradient(45deg, var(--avail-unavailable-bg) 0 5px, var(--surface-2) 5px 10px); }
+.span2 { grid-column: span 2; }
+
+.card { height: 100%; min-height: 66px; border-radius: var(--r-card); background: var(--c-tint); color: var(--c-text);
+  border: 1px solid color-mix(in oklch, var(--c-bar) 35%, transparent); border-left: 4px solid var(--c-bar);
+  padding: 5px 7px 5px 8px; display: flex; flex-direction: column; gap: 1px; font-family: var(--font-dense);
+  line-height: 1.3; position: relative; overflow: hidden; }
+.card .top { display: flex; align-items: center; gap: 5px; white-space: nowrap; }
+.card .code { font-weight: 700; }
+.card .tag { font-size: 11px; font-weight: 600; padding: 0 4px; border-radius: 3px; background: var(--surface);
+  color: var(--c-text); border: 1px solid color-mix(in oklch, var(--c-bar) 40%, transparent); }
+.card .icons { margin-left: auto; display: flex; gap: 3px; }
+.card .name { color: var(--text); font-weight: 500; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.card .who { color: var(--text-muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.card.clash { background: repeating-linear-gradient(135deg, var(--clash-tint) 0 7px, color-mix(in oklch, var(--clash-tint) 70%, var(--clash-border)) 7px 8px);
+  border-color: var(--clash); border-left-color: var(--clash); color: var(--clash-text); box-shadow: 0 0 0 1px var(--clash); }
+.card.clash .ic-clash { color: var(--clash); }
+.ic-warn { color: var(--warning); }
+.ic-lock { color: var(--locked); }
+.ic-pin { color: var(--pinned); }
+.ic-link { color: var(--text-muted); }
+.card.lift { box-shadow: 0 10px 24px oklch(0.3 0.03 250 / 0.18), 0 2px 6px oklch(0.3 0.03 250 / 0.12); transform: rotate(-1.2deg); }
+
+.drop-ok { background: var(--success-tint); outline: 1.5px dashed var(--success-border); outline-offset: -4px; }
+.drop-warn { background: var(--warning-tint); outline: 1.5px dashed var(--warning-border); outline-offset: -4px; }
+.drop-clash { background: repeating-linear-gradient(135deg, var(--clash-tint) 0 6px, color-mix(in oklch, var(--clash-tint) 60%, var(--clash-border)) 6px 7px); outline: 1.5px dashed var(--clash-border); outline-offset: -4px; }
+.drop-label { display: flex; align-items: center; gap: 5px; font-size: 11.5px; font-weight: 600; padding: 6px; }
+.drop-ok .drop-label { color: var(--success-text); }
+.drop-warn .drop-label { color: var(--warning-text); }
+.drop-clash .drop-label { color: var(--clash-text); }
+
+.status { display: flex; gap: 18px; padding: 9px 14px; border-top: 1px solid var(--border); font-size: 12.5px; color: var(--text-muted); background: var(--surface); }
+.status span { display: inline-flex; align-items: center; gap: 5px; }
+.status .ok { color: var(--success-text); }
+.status .warnc { color: var(--warning-text); }
+
+/* palette column */
+.sw-row { display: grid; grid-template-columns: repeat(11, 1fr); gap: 2px; }
+.sw-row div { height: 26px; border-radius: 3px; }
+.sw-lbl { display: grid; grid-template-columns: repeat(11, 1fr); gap: 2px; font-size: 10.5px; color: var(--text-subtle); margin: 2px 0 10px; text-align: center; }
+.pal { padding: 12px 16px 14px; }
+.pal h3 { font-size: 13.5px; margin: 0 0 6px; font-family: var(--font-body); font-weight: 700; color: var(--text); letter-spacing: 0; }
+.states { display: grid; grid-template-columns: repeat(5, 1fr); gap: 6px; margin-bottom: 12px; }
+.state { border-radius: var(--r-card); padding: 7px 6px; font-size: 11.5px; font-weight: 600; display: flex; flex-direction: column; gap: 4px; align-items: flex-start; }
+.cats { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 5px; margin-bottom: 12px; }
+.cat { border-radius: var(--r-card); background: var(--c-tint); border-left: 4px solid var(--c-bar); padding: 5px 5px; font-size: 11px; color: var(--c-text); font-weight: 600; }
+.cat small { display: block; font-weight: 400; color: var(--text-muted); }
+.sizes { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+.size { display: inline-flex; align-items: center; gap: 6px; padding: 3px 8px 3px 6px; border-radius: var(--r-chip); font-size: 12px; font-weight: 600; }
+.bars { display: inline-flex; gap: 1.5px; align-items: flex-end; height: 11px; }
+.bars i { width: 3px; background: currentColor; opacity: 0.28; border-radius: 1px; }
+.bars i:nth-child(1) { height: 5px; } .bars i:nth-child(2) { height: 7px; } .bars i:nth-child(3) { height: 9px; } .bars i:nth-child(4) { height: 11px; }
+.bars i.f { opacity: 1; }
+
+.painter { display: grid; grid-template-columns: 34px repeat(10, 1fr); gap: 2px; font-size: 10.5px; }
+.painter .d { color: var(--text-muted); display: flex; align-items: center; }
+.painter .h { text-align: center; color: var(--text-subtle); }
+.pc { height: 22px; border-radius: 3px; display: flex; align-items: center; justify-content: center; border: 1px solid var(--border); }
+.pc.pr { background: var(--avail-preferred-bg); color: var(--avail-preferred-fg); border-color: transparent; }
+.pc.ne { background: var(--avail-neutral-bg); color: var(--avail-neutral-fg); }
+.pc.av { background: repeating-linear-gradient(45deg, var(--avail-avoid-bg) 0 4px, var(--avail-avoid-hatch) 4px 5px); color: var(--avail-avoid-fg); border-color: transparent; }
+.pc.un { background: repeating-linear-gradient(45deg, var(--avail-unavailable-bg) 0 3px, var(--avail-unavailable-hatch) 3px 4px), var(--avail-unavailable-bg); color: var(--avail-unavailable-fg); border-color: transparent; }
+.legend { display: grid; grid-template-columns: repeat(2, 1fr); gap: 6px 10px; margin-top: 10px; font-size: 12px; }
+.legend div { display: flex; align-items: center; gap: 7px; }
+.legend .pc { width: 22px; height: 18px; }
+
+/* lower row */
+.lower { display: grid; grid-template-columns: 280px minmax(0, 1fr) 330px; gap: 22px; margin-top: 22px; }
+.form { padding: 14px 16px; display: grid; gap: 11px; }
+.field label { display: block; font-size: 12.5px; font-weight: 600; margin-bottom: 4px; }
+.input { display: flex; align-items: center; justify-content: space-between; padding: 7px 10px; border: 1px solid var(--border-input);
+  border-radius: var(--r-input); background: var(--surface); font-size: 13.5px; }
+.input.focus { border-color: var(--focus); box-shadow: 0 0 0 3px color-mix(in oklch, var(--focus) 22%, transparent); }
+.help { font-size: 12px; color: var(--text-subtle); margin-top: 3px; }
+.listbox { margin-top: 4px; border: 1px solid var(--border-strong); border-radius: var(--r-input); background: var(--surface); box-shadow: var(--shadow); padding: 4px; font-size: 13.5px; }
+.opt { padding: 6px 8px; border-radius: calc(var(--r-input) - 2px); display: flex; align-items: center; justify-content: space-between; }
+.opt.hl { background: var(--primary-tint-strong); color: var(--primary-text); font-weight: 600; }
+.opt small { color: var(--text-subtle); }
+.btnrow { display: flex; flex-wrap: wrap; gap: 8px; padding: 14px 16px; }
+table { border-collapse: collapse; width: 100%; font-size: 13px; }
+th { text-align: left; font-weight: 600; color: var(--text-muted); font-size: 12.5px; padding: 8px 10px; border-bottom: 1px solid var(--border-strong); background: var(--surface-2); }
+td { padding: 9px 10px; border-bottom: 1px solid var(--border); vertical-align: middle; white-space: nowrap; }
+tr.sel td { background: var(--primary-tint); }
+.prio { display: inline-flex; align-items: center; gap: 4px; padding: 1px 8px; border-radius: var(--r-chip); font-size: 12px; font-weight: 600; background: var(--accent-tint-strong); color: var(--accent-text); }
+.load { width: 56px; margin-right: 4px; height: 6px; border-radius: 3px; background: var(--surface-3); overflow: hidden; display: inline-block; vertical-align: middle; }
+.load i { display: block; height: 100%; background: var(--primary); }
+.load.warn i { background: var(--warning); }
+.thumb { display: inline-grid; grid-template-columns: repeat(10, 4px); gap: 1px; vertical-align: middle; }
+.thumb i { width: 4px; height: 4px; border-radius: 1px; background: var(--surface-3); }
+.thumb i.p { background: var(--success); } .thumb i.a { background: var(--warning); } .thumb i.u { background: var(--n-700); }
+.type { padding: 14px 16px; }
+.type .t1 { font-family: var(--font-display); font-weight: var(--display-weight); font-size: 30px; letter-spacing: var(--display-tracking); color: var(--ink); line-height: 1.1; }
+.type .t2 { font-family: var(--font-display); font-weight: var(--display-weight); font-size: 20px; letter-spacing: var(--display-tracking); color: var(--ink); margin-top: 6px; }
+.type p { margin: 8px 0; max-width: 60ch; }
+.nums { font-size: 15px; display: flex; gap: 14px; color: var(--text); }
+.codes { font-family: var(--font-dense); font-size: 15px; display: flex; gap: 16px; color: var(--ink); font-weight: 600; }
+.tray { padding: 10px 12px; display: grid; gap: 8px; }
+.traycard { display: grid; grid-template-columns: 1fr auto; gap: 6px; align-items: center; border: 1px solid var(--border); border-left: 4px solid var(--c-bar); border-radius: var(--r-card); padding: 7px 9px; background: var(--surface); }
+.traycard .code { font-weight: 700; color: var(--c-text); }
+.traycard .meta { font-size: 12px; color: var(--text-muted); }
+
+
+.intro h1 { font-size: 44px; font-weight: 600; }
+.panel, .fontpair { border: none; box-shadow: var(--shadow); }
+.side { background: var(--surface-2); }
+.nav { border-radius: 4px; }
+.nav.on { background: var(--surface-3); color: var(--text); font-weight: 600; box-shadow: inset 3px 0 0 var(--primary); }
+.nav.on svg { color: var(--primary); }
+.btn { border-radius: 4px; padding: 6px 12px; font-weight: 600; }
+.btn-secondary { border-color: var(--border-strong); }
+.btn-danger { border-color: var(--border-strong); }
+.btn-focus { outline: 2px solid var(--text); outline-offset: 1px; }
+.days { background: transparent; gap: 4px; padding: 0; }
+.day { border-radius: 4px; position: relative; padding: 6px 10px; }
+.day.on { background: transparent; box-shadow: none; font-weight: 600; color: var(--text); }
+.day.on::after { content: ""; position: absolute; left: 10px; right: 10px; bottom: -2px; height: 3px; border-radius: 2px; background: var(--primary); }
+.term { border-radius: 4px; border-color: var(--border-strong); border-bottom-color: var(--text-subtle); }
+.search { border-radius: 4px; background: var(--surface); border: 1px solid var(--border-strong); border-bottom-color: var(--text-subtle); }
+.input { border-radius: 4px; border-color: var(--border-strong); border-bottom-color: var(--text-subtle); }
+.input.focus { box-shadow: inset 0 -2px 0 var(--primary); border-bottom-color: var(--primary); }
+.gh { background: var(--surface-2); border-bottom: 1px solid var(--border-strong); }
+.bld { background: var(--surface-2); color: var(--text); font-weight: 600; }
+.card { border-radius: 4px; }
+th { background: var(--surface); font-weight: 600; color: var(--text); border-bottom: 1px solid var(--border-strong); }
+.chip { border-radius: 4px; }
+.chip.on { background: var(--primary-tint-strong); border-color: var(--primary-border); color: var(--primary-text); }
+.prio { border-radius: 4px; background: var(--primary-tint); color: var(--primary-text); }
+.panel-h h2 { font-size: 16px; font-weight: 600; }
+.listbox { border-radius: 4px; border: none; box-shadow: 0 0 2px oklch(0 0 0 / 0.12), 0 8px 16px oklch(0 0 0 / 0.14); }
+.opt { border-radius: 4px; }
+.opt.hl { background: var(--surface-3); color: var(--text); font-weight: 600; }
+
+</style></head>
+<body>
+<div class="page">
+  <section class="intro">
+    <div>
+      <h1>Fluent</h1>
+      <p class="concept">Microsoft-inspired: the clean greys and trusted blue of Outlook, Teams and Excel, crisp 4px corners, and Fluent colour families for programmes. The option that will feel most familiar next to Excel and Outlook.</p>
+      <p class="story">The most familiar option for staff who live in Microsoft Office on Windows: command bars with icon and label, tabs with a blue underline, inputs with a stronger bottom edge. Open Sans was drawn by the designer of Windows' Segoe UI.</p>
+    </div>
+    <div class="fontpair">
+      <div class="wordmark"><b>Saarini</b><span>सारिणी</span></div>
+      <dl>
+        <dt>Titles</dt><dd style="font-family: var(--font-display); font-weight: var(--display-weight)">Open Sans</dd>
+        <dt>Text</dt><dd>Open Sans</dd>
+        <dt>Dense cells</dt><dd style="font-family: var(--font-dense)">Open Sans</dd>
+        <dt>Devanagari</dt><dd>Noto Sans Devanagari</dd>
+      </dl>
+    </div>
+  </section>
+
+  <div class="layout">
+    <div class="panel app">
+      <aside class="side">
+        <div class="brand"><b>Saarini</b><span>सारिणी</span></div>
+        <div class="nav "><svg class="i " width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 21v-8a1 1 0 0 0-1-1h-4a1 1 0 0 0-1 1v8"/><path d="M3 10a2 2 0 0 1 .709-1.528l7-6a2 2 0 0 1 2.582 0l7 6A2 2 0 0 1 21 10v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>Home</div><div class="nav on"><svg class="i " width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9h18"/><path d="M9 3v18"/><rect x="3" y="3" width="18" height="18" rx="2"/></svg>Timetable</div><div class="nav "><svg class="i " width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><path d="M16 3.128a4 4 0 0 1 0 7.744"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><circle cx="9" cy="7" r="4"/></svg>Who teaches what</div><div class="nav "><svg class="i " width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z"/><path d="M22 10v6"/><path d="M6 12.5V16a6 3 0 0 0 12 0v-3.5"/></svg>Classes & students</div><div class="nav "><svg class="i " width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="8" r="5"/><path d="M20 21a8 8 0 0 0-16 0"/></svg>Teachers</div><div class="nav "><svg class="i " width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 12h4"/><path d="M10 8h4"/><path d="M14 21v-3a2 2 0 0 0-4 0v3"/><path d="M6 10H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-2"/><path d="M6 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16"/></svg>Halls</div><div class="nav "><svg class="i " width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5v16"/><path d="M20.001 19A2 2 0 0022 17V5a2 2 0 00-1.999-2L16 3.002A5 5 0 0012 5a5 5 0 00-4-2H4a2 2 0 00-2 2v12a2 2 0 001.999 2H8a5 5 0 014 2 5 5 0 014-2z"/></svg>Courses</div><div class="nav "><svg class="i " width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z"/><path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12"/><path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17"/></svg>Rules & preferences</div><div class="nav "><svg class="i " width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="M12 18v-6"/><path d="m9 15 3 3 3-3"/></svg>Import / Export</div><div class="nav "><svg class="i " width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.671 4.136a2.34 2.34 0 0 1 4.659 0 2.34 2.34 0 0 0 3.319 1.915 2.34 2.34 0 0 1 2.33 4.033 2.34 2.34 0 0 0 0 3.831 2.34 2.34 0 0 1-2.33 4.033 2.34 2.34 0 0 0-3.319 1.915 2.34 2.34 0 0 1-4.659 0 2.34 2.34 0 0 0-3.32-1.915 2.34 2.34 0 0 1-2.33-4.033 2.34 2.34 0 0 0 0-3.831A2.34 2.34 0 0 1 6.35 6.051a2.34 2.34 0 0 0 3.319-1.915"/><circle cx="12" cy="12" r="3"/></svg>Settings</div>
+      </aside>
+      <div class="main">
+        <div class="topbar">
+          <span class="term"><svg class="i " width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83z"/><path d="M2 12a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 12"/><path d="M2 17a1 1 0 0 0 .58.91l8.6 3.91a2 2 0 0 0 1.65 0l8.58-3.9A1 1 0 0 0 22 17"/></svg>July–December 2026 (Odd)<svg class="i " width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></span>
+          <span class="search"><svg class="i " width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21 21-4.34-4.34"/><circle cx="11" cy="11" r="8"/></svg>Search<span style="margin-left:auto" class="kbd">Ctrl K</span></span>
+          <span class="btn btn-secondary"><svg class="i " width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="M12 18v-6"/><path d="m9 15 3 3 3-3"/></svg>Export</span>
+          <span class="btn btn-primary"><svg class="i " width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21.64 3.64-1.28-1.28a1.21 1.21 0 0 0-1.72 0L2.36 18.64a1.21 1.21 0 0 0 0 1.72l1.28 1.28a1.2 1.2 0 0 0 1.72 0L21.64 5.36a1.2 1.2 0 0 0 0-1.72"/><path d="m14 7 3 3"/><path d="M5 6v4"/><path d="M19 14v4"/><path d="M10 2v2"/><path d="M7 8H3"/><path d="M21 16h-4"/><path d="M11 3H9"/></svg>Generate</span>
+        </div>
+        <div class="wstrip">
+          <span class="days"><span class="day on">Mon</span><span class="day">Tue</span><span class="day">Wed</span><span class="day">Thu</span><span class="day">Fri</span></span>
+          <span style="width:12px"></span>
+          <span class="chip on"><span class="sw" style="background: var(--cat-1)"></span>All programmes</span>
+          <span class="chip"><span class="sw" style="background: var(--cat-2)"></span>MBA</span>
+          <span class="chip"><span class="sw" style="background: var(--cat-4)"></span>M.Com</span>
+          <span class="chip"><span class="sw" style="background: var(--cat-6)"></span>Ph.D.</span>
+        </div>
+        <div class="grid"><div class="gh corner"><span>Hall</span></div><div class="gh"><b>P1</b><span>8:25–9:20</span></div><div class="gh"><b>P2</b><span>9:20–10:15</span></div><div class="brk"></div><div class="gh"><b>P3</b><span>10:25–11:20</span></div><div class="gh"><b>P4</b><span>11:20–12:15</span></div><div class="lunch lunch-h">Lunch</div><div class="gh"><b>P5</b><span>12:45–13:40</span></div><div class="gh"><b>P6</b><span>13:40–14:35</span></div><div class="bld" style="grid-column: 1 / 7"><svg class="i " width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 12h4"/><path d="M10 8h4"/><path d="M14 21v-3a2 2 0 0 0-4 0v3"/><path d="M6 10H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-2"/><path d="M6 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16"/></svg>Main building</div><div class="lunch"></div><div class="bld" style="grid-column: 8 / 10"></div><div class="hall"><div class="top"><b>Hall 1</b><span>60 seats</span></div><span class="size" style="background: var(--size-medium-bg); color: var(--size-medium-fg)"><span class="bars"><i class="f"></i><i class="f"></i><i class=""></i><i class=""></i></span>Medium</span></div><div class="cell span2"><div class="card " style="--c-bar: var(--cat-2); --c-tint: var(--cat-2-tint); --c-text: var(--cat-2-text);"><div class="top"><span class="code">DC 3.4</span><span class="tag">L</span><span class="icons"><svg class="i ic-lock" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span></div><div class="name">Demo Analytics</div><div class="who">Dr D017, MBA-BA III</div></div></div><div class="brk"></div><div class="cell "><div class="card " style="--c-bar: var(--cat-4); --c-tint: var(--cat-4-tint); --c-text: var(--cat-4-text);"><div class="top"><span class="code">DC 1.2</span><span class="tag">L</span><span class="icons"></span></div><div class="name">Demo Accounts</div><div class="who">Dr D042, M.Com I A</div></div></div><div class="cell "></div><div class="lunch"></div><div class="cell span2"><div class="card " style="--c-bar: var(--cat-2); --c-tint: var(--cat-2-tint); --c-text: var(--cat-2-text);"><div class="top"><span class="code">DC 3.6</span><span class="tag">P G1</span><span class="icons"><svg class="i ic-link" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 17H7A5 5 0 0 1 7 7h2"/><path d="M15 7h2a5 5 0 1 1 0 10h-2"/><line x1="8" x2="16" y1="12" y2="12"/></svg></span></div><div class="name">Demo Analytics Lab</div><div class="who">Dr D017, BA III G1</div></div></div><div class="hall"><div class="top"><b>Hall 2</b><span>120 seats</span></div><span class="size" style="background: var(--size-mediumhigh-bg); color: var(--size-mediumhigh-fg)"><span class="bars"><i class="f"></i><i class="f"></i><i class="f"></i><i class=""></i></span>Medium-High</span></div><div class="cell "><div class="card " style="--c-bar: var(--cat-4); --c-tint: var(--cat-4-tint); --c-text: var(--cat-4-text);"><div class="top"><span class="code">EL F3</span><span class="tag">L G1</span><span class="icons"><svg class="i ic-pin" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 17v5"/><path d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z"/></svg></span></div><div class="name">Demo Elective F3</div><div class="who">Dr D051, M.Com III</div></div></div><div class="cell "></div><div class="brk"></div><div class="cell span2"><div class="card " style="--c-bar: var(--cat-4); --c-tint: var(--cat-4-tint); --c-text: var(--cat-4-text);"><div class="top"><span class="code">DC 3.1</span><span class="tag">L</span><span class="icons"><svg class="i ic-warn" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg></span></div><div class="name">Demo Taxation</div><div class="who">Dr D008, M.Com III A+B</div></div></div><div class="lunch"></div><div class="cell "></div><div class="cell "><div class="card " style="--c-bar: var(--cat-6); --c-tint: var(--cat-6-tint); --c-text: var(--cat-6-text);"><div class="top"><span class="code">RM 1</span><span class="tag">L</span><span class="icons"></span></div><div class="name">Demo Research Methods</div><div class="who">Prof D003, Ph.D.</div></div></div><div class="hall"><div class="top"><b>Hall 3</b><span>150 seats</span></div><span class="size" style="background: var(--size-max-bg); color: var(--size-max-fg)"><span class="bars"><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i></span>Max</span></div><div class="cell "></div><div class="cell "><div class="card clash" style="--c-bar: var(--cat-1); --c-tint: var(--cat-1-tint); --c-text: var(--cat-1-text);"><div class="top"><span class="code">DC 1.5</span><span class="tag">L</span><span class="icons"><svg class="i ic-clash" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 9-6 6"/><path d="M2.586 16.726A2 2 0 0 1 2 15.312V8.688a2 2 0 0 1 .586-1.414l4.688-4.688A2 2 0 0 1 8.688 2h6.624a2 2 0 0 1 1.414.586l4.688 4.688A2 2 0 0 1 22 8.688v6.624a2 2 0 0 1-.586 1.414l-4.688 4.688a2 2 0 0 1-1.414.586H8.688a2 2 0 0 1-1.414-.586z"/><path d="m9 9 6 6"/></svg></span></div><div class="name">Demo Trade</div><div class="who">Dr D017, MBA-IB I</div></div></div><div class="brk"></div><div class="cell drop-ok"><div class="drop-label"><svg class="i " width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>Fits here</div></div><div class="cell drop-warn"><div class="drop-label"><svg class="i " width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>Teacher prefers not</div></div><div class="lunch"></div><div class="cell "><div class="card " style="--c-bar: var(--cat-5); --c-tint: var(--cat-5-tint); --c-text: var(--cat-5-text);"><div class="top"><span class="code">DC 1.3</span><span class="tag">L</span><span class="icons"></span></div><div class="name">Demo Economics</div><div class="who">Dr D066, M.Com 1Y</div></div></div><div class="cell drop-clash"><div class="drop-label"><svg class="i " width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 9-6 6"/><path d="M2.586 16.726A2 2 0 0 1 2 15.312V8.688a2 2 0 0 1 .586-1.414l4.688-4.688A2 2 0 0 1 8.688 2h6.624a2 2 0 0 1 1.414.586l4.688 4.688A2 2 0 0 1 22 8.688v6.624a2 2 0 0 1-.586 1.414l-4.688 4.688a2 2 0 0 1-1.414.586H8.688a2 2 0 0 1-1.414-.586z"/><path d="m9 9 6 6"/></svg>Students busy</div></div><div class="hall"><div class="top"><b>Hall 4</b><span>36 seats</span></div><span class="size" style="background: var(--size-small-bg); color: var(--size-small-fg)"><span class="bars"><i class="f"></i><i class=""></i><i class=""></i><i class=""></i></span>Small</span></div><div class="cell "></div><div class="cell "></div><div class="brk"></div><div class="cell span2"><div class="card " style="--c-bar: var(--cat-4); --c-tint: var(--cat-4-tint); --c-text: var(--cat-4-text);"><div class="top"><span class="code">DC 3.1</span><span class="tag">T 3</span><span class="icons"></span></div><div class="name">Demo Taxation tutorial</div><div class="who">Tutor D093, 4 combos</div></div></div><div class="lunch"></div><div class="cell "><div class="card lift" style="--c-bar: var(--cat-3); --c-tint: var(--cat-3-tint); --c-text: var(--cat-3-text);"><div class="top"><span class="code">DC 3.2</span><span class="tag">L</span><span class="icons"></span></div><div class="name">Demo People Analytics</div><div class="who">Dr D024, MBA-HR III</div></div></div><div class="cell "></div><div class="bld" style="grid-column: 1 / 7"><svg class="i " width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 12h4"/><path d="M10 8h4"/><path d="M14 21v-3a2 2 0 0 0-4 0v3"/><path d="M6 10H4a2 2 0 0 0-2 2v7a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-2"/><path d="M6 21V5a2 2 0 0 1 2-2h8a2 2 0 0 1 2 2v16"/></svg>Annexe</div><div class="lunch"></div><div class="bld" style="grid-column: 8 / 10"></div><div class="hall"><div class="top"><b>Room A1</b><span>45 seats</span></div><span class="size" style="background: var(--size-medium-bg); color: var(--size-medium-fg)"><span class="bars"><i class="f"></i><i class="f"></i><i class=""></i><i class=""></i></span>Medium</span></div><div class="cell span2"><div class="card " style="--c-bar: var(--cat-3); --c-tint: var(--cat-3-tint); --c-text: var(--cat-3-text);"><div class="top"><span class="code">DC 3.7</span><span class="tag">L</span><span class="icons"></span></div><div class="name">Demo Labour Law</div><div class="who">Dr D031, MBA-HR III</div></div></div><div class="brk"></div><div class="cell "></div><div class="cell "><div class="card " style="--c-bar: var(--cat-1); --c-tint: var(--cat-1-tint); --c-text: var(--cat-1-text);"><div class="top"><span class="code">DC 1.8</span><span class="tag">T</span><span class="icons"></span></div><div class="name">Demo Trade tutorial</div><div class="who">Tutor D101, MBA-IB I</div></div></div><div class="lunch"></div><div class="cell unav"></div><div class="cell unav"></div></div>
+        <div class="status">
+          <span class="ok"><svg class="i " width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg>612 placed</span>
+          <span>3 unplaced</span>
+          <span style="color: var(--clash-text)"><svg class="i " width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 9-6 6"/><path d="M2.586 16.726A2 2 0 0 1 2 15.312V8.688a2 2 0 0 1 .586-1.414l4.688-4.688A2 2 0 0 1 8.688 2h6.624a2 2 0 0 1 1.414.586l4.688 4.688A2 2 0 0 1 22 8.688v6.624a2 2 0 0 1-.586 1.414l-4.688 4.688a2 2 0 0 1-1.414.586H8.688a2 2 0 0 1-1.414-.586z"/><path d="m9 9 6 6"/></svg>1 clash</span>
+          <span class="warnc"><svg class="i " width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg>14 warnings</span>
+          <span style="margin-left:auto">Saved</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="panel">
+      <div class="panel-h"><h2>Palette</h2><span class="subtle">OKLCH, checked for WCAG AA</span></div>
+      <div class="pal">
+        <h3>Neutral</h3><div class="sw-row"><div style="background:oklch(98.5% 0.000 0.0)"></div><div style="background:oklch(97.0% 0.000 0.0)"></div><div style="background:oklch(94.0% 0.000 0.0)"></div><div style="background:oklch(86.1% 0.000 0.0)"></div><div style="background:oklch(79.8% 0.000 0.0)"></div><div style="background:oklch(63.3% 0.000 0.0)"></div><div style="background:oklch(54.5% 0.000 0.0)"></div><div style="background:oklch(49.3% 0.000 0.0)"></div><div style="background:oklch(37.9% 0.000 0.0)"></div><div style="background:oklch(26.0% 0.000 0.0)"></div><div style="background:oklch(19.1% 0.000 0.0)"></div></div><div class="sw-lbl"><span>50</span><span>100</span><span>200</span><span>300</span><span>400</span><span>500</span><span>600</span><span>700</span><span>800</span><span>900</span><span>950</span></div>
+        <h3>Primary</h3><div class="sw-row"><div style="background:oklch(97.5% 0.012 251.6)"></div><div style="background:oklch(94.5% 0.027 251.6)"></div><div style="background:oklch(89.0% 0.055 251.6)"></div><div style="background:oklch(81.0% 0.099 251.6)"></div><div style="background:oklch(71.0% 0.142 251.6)"></div><div style="background:oklch(61.0% 0.149 251.6)"></div><div style="background:oklch(52.6% 0.149 251.6)"></div><div style="background:oklch(46.0% 0.136 251.6)"></div><div style="background:oklch(39.0% 0.116 251.6)"></div><div style="background:oklch(31.0% 0.092 251.6)"></div><div style="background:oklch(24.0% 0.072 251.6)"></div></div><div class="sw-lbl"><span>50</span><span>100</span><span>200</span><span>300</span><span>400</span><span>500</span><span>600</span><span>700</span><span>800</span><span>900</span><span>950</span></div>
+        <h3>Accent</h3><div class="sw-row"><div style="background:oklch(97.5% 0.023 198.6)"></div><div style="background:oklch(94.5% 0.037 198.6)"></div><div style="background:oklch(89.0% 0.056 198.6)"></div><div style="background:oklch(81.0% 0.075 198.6)"></div><div style="background:oklch(71.0% 0.089 198.6)"></div><div style="background:oklch(61.0% 0.094 198.6)"></div><div style="background:oklch(55.4% 0.094 198.6)"></div><div style="background:oklch(46.0% 0.078 198.6)"></div><div style="background:oklch(39.0% 0.066 198.6)"></div><div style="background:oklch(31.0% 0.053 198.6)"></div><div style="background:oklch(24.0% 0.041 198.6)"></div></div><div class="sw-lbl"><span>50</span><span>100</span><span>200</span><span>300</span><span>400</span><span>500</span><span>600</span><span>700</span><span>800</span><span>900</span><span>950</span></div>
+        <h3>States</h3><div class="states"><div class="state" style="background: var(--clash-tint); color: var(--clash-text)"><span style="color: var(--clash)"><svg class="i " width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m15 9-6 6"/><path d="M2.586 16.726A2 2 0 0 1 2 15.312V8.688a2 2 0 0 1 .586-1.414l4.688-4.688A2 2 0 0 1 8.688 2h6.624a2 2 0 0 1 1.414.586l4.688 4.688A2 2 0 0 1 22 8.688v6.624a2 2 0 0 1-.586 1.414l-4.688 4.688a2 2 0 0 1-1.414.586H8.688a2 2 0 0 1-1.414-.586z"/><path d="m9 9 6 6"/></svg></span>Clash</div><div class="state" style="background: var(--warning-tint); color: var(--warning-text)"><span style="color: var(--warning)"><svg class="i " width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg></span>Warning</div><div class="state" style="background: var(--success-tint); color: var(--success-text)"><span style="color: var(--success)"><svg class="i " width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></span>OK</div><div class="state" style="background: var(--locked-tint); color: var(--locked-text)"><span style="color: var(--locked)"><svg class="i " width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="18" height="11" x="3" y="11" rx="2" ry="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></svg></span>Locked</div><div class="state" style="background: var(--pinned-tint); color: var(--pinned-text)"><span style="color: var(--pinned)"><svg class="i " width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 17v5"/><path d="M9 10.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24V16a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1v-.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V7a1 1 0 0 1 1-1 2 2 0 0 0 0-4H8a2 2 0 0 0 0 4 1 1 0 0 1 1 1z"/></svg></span>Pinned</div></div>
+        <h3>Programmes and courses</h3><div class="cats"><div class="cat" style="--c-bar: var(--cat-1); --c-tint: var(--cat-1-tint); --c-text: var(--cat-1-text);">MBA-IB<small>Blue</small></div><div class="cat" style="--c-bar: var(--cat-2); --c-tint: var(--cat-2-tint); --c-text: var(--cat-2-text);">MBA-BA<small>Forest</small></div><div class="cat" style="--c-bar: var(--cat-3); --c-tint: var(--cat-3-tint); --c-text: var(--cat-3-text);">MBA-HR<small>Lavender</small></div><div class="cat" style="--c-bar: var(--cat-4); --c-tint: var(--cat-4-tint); --c-text: var(--cat-4-text);">M.Com 2Y<small>Teal</small></div><div class="cat" style="--c-bar: var(--cat-5); --c-tint: var(--cat-5-tint); --c-text: var(--cat-5-text);">M.Com 1Y<small>Seafoam</small></div><div class="cat" style="--c-bar: var(--cat-6); --c-tint: var(--cat-6-tint); --c-text: var(--cat-6-text);">Ph.D.<small>Lilac</small></div><div class="cat" style="--c-bar: var(--cat-7); --c-tint: var(--cat-7-tint); --c-text: var(--cat-7-text);">Steel<small>Steel</small></div><div class="cat" style="--c-bar: var(--cat-8); --c-tint: var(--cat-8-tint); --c-text: var(--cat-8-text);">Pumpkin<small>Pumpkin</small></div><div class="cat" style="--c-bar: var(--cat-9); --c-tint: var(--cat-9-tint); --c-text: var(--cat-9-text);">Grape<small>Grape</small></div><div class="cat" style="--c-bar: var(--cat-10); --c-tint: var(--cat-10-tint); --c-text: var(--cat-10-text);">Magenta<small>Magenta</small></div><div class="cat" style="--c-bar: var(--cat-11); --c-tint: var(--cat-11-tint); --c-text: var(--cat-11-text);">Cranberry<small>Cranberry</small></div><div class="cat" style="--c-bar: var(--cat-12); --c-tint: var(--cat-12-tint); --c-text: var(--cat-12-text);">Marigold<small>Marigold</small></div></div>
+        <h3>Hall sizes</h3><div class="sizes"><span class="size" style="background: var(--size-small-bg); color: var(--size-small-fg)"><span class="bars"><i class="f"></i><i class=""></i><i class=""></i><i class=""></i></span>Small</span><span class="size" style="background: var(--size-medium-bg); color: var(--size-medium-fg)"><span class="bars"><i class="f"></i><i class="f"></i><i class=""></i><i class=""></i></span>Medium</span><span class="size" style="background: var(--size-mediumhigh-bg); color: var(--size-mediumhigh-fg)"><span class="bars"><i class="f"></i><i class="f"></i><i class="f"></i><i class=""></i></span>Medium-High</span><span class="size" style="background: var(--size-max-bg); color: var(--size-max-fg)"><span class="bars"><i class="f"></i><i class="f"></i><i class="f"></i><i class="f"></i></span>Max</span></div>
+        <h3>Availability painter</h3><div class="painter"><span></span><span class="h">P1</span><span class="h">P2</span><span class="h">P3</span><span class="h">P4</span><span class="h">P5</span><span class="h">P6</span><span class="h">P7</span><span class="h">P8</span><span class="h">P9</span><span class="h">P10</span><span class="d">Mon</span><span class="pc pr"><svg class="i " width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5"/></svg></span><span class="pc pr"><svg class="i " width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5"/></svg></span><span class="pc pr"><svg class="i " width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5"/></svg></span><span class="pc ne"></span><span class="pc ne"></span><span class="pc ne"></span><span class="pc ne"></span><span class="pc ne"></span><span class="pc av"><svg class="i " width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg></span><span class="pc av"><svg class="i " width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg></span><span class="d">Tue</span><span class="pc ne"></span><span class="pc ne"></span><span class="pc ne"></span><span class="pc ne"></span><span class="pc ne"></span><span class="pc ne"></span><span class="pc ne"></span><span class="pc ne"></span><span class="pc av"><svg class="i " width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg></span><span class="pc un"><svg class="i " width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></span><span class="d">Wed</span><span class="pc pr"><svg class="i " width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5"/></svg></span><span class="pc pr"><svg class="i " width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5"/></svg></span><span class="pc pr"><svg class="i " width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5"/></svg></span><span class="pc ne"></span><span class="pc ne"></span><span class="pc ne"></span><span class="pc ne"></span><span class="pc un"><svg class="i " width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></span><span class="pc un"><svg class="i " width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></span><span class="pc un"><svg class="i " width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></span><span class="d">Thu</span><span class="pc ne"></span><span class="pc ne"></span><span class="pc ne"></span><span class="pc ne"></span><span class="pc ne"></span><span class="pc ne"></span><span class="pc ne"></span><span class="pc ne"></span><span class="pc av"><svg class="i " width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg></span><span class="pc av"><svg class="i " width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg></span><span class="d">Fri</span><span class="pc un"><svg class="i " width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></span><span class="pc un"><svg class="i " width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></span><span class="pc un"><svg class="i " width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></span><span class="pc un"><svg class="i " width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></span><span class="pc un"><svg class="i " width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></span><span class="pc ne"></span><span class="pc ne"></span><span class="pc ne"></span><span class="pc ne"></span><span class="pc ne"></span></div><div class="legend"><div><span class="pc pr"><svg class="i " width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 9.5a5.5 5.5 0 0 1 9.591-3.676.56.56 0 0 0 .818 0A5.49 5.49 0 0 1 22 9.5c0 2.29-1.5 4-3 5.5l-5.492 5.313a2 2 0 0 1-3 .019L5 15c-1.5-1.5-3-3.2-3-5.5"/></svg></span>1 Preferred</div><div><span class="pc ne"></span>2 Neutral</div><div><span class="pc av"><svg class="i " width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21.73 18-8-14a2 2 0 0 0-3.48 0l-8 14A2 2 0 0 0 4 21h16a2 2 0 0 0 1.73-3"/><path d="M12 9v4"/><path d="M12 17h.01"/></svg></span>3 Avoid</div><div><span class="pc un"><svg class="i " width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg></span>4 Unavailable</div></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="lower">
+    <div class="panel">
+      <div class="panel-h"><h2>Add a teacher</h2></div>
+      <div class="form">
+        <div class="field"><label>Full name</label><div class="input focus">Dr Demo Teacher 118</div></div>
+        <div class="field"><label>Designation</label>
+          <div class="input"><span>Guest Faculty</span><svg class="i " width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg></div>
+          <div class="listbox">
+            <div class="opt">Professor <small>Highest priority</small></div>
+            <div class="opt">Associate Professor <small>High</small></div>
+            <div class="opt">Assistant Professor <small>Normal</small></div>
+            <div class="opt hl">Guest Faculty <svg class="i " width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 6 9 17l-5-5"/></svg></div>
+            <div class="opt">Tutor / Research Scholar</div>
+          </div>
+        </div>
+        <div class="field"><label>Most periods in a week</label><div class="input">16</div>
+          <div class="help">Going over this only shows a warning.</div></div>
+      </div>
+    </div>
+    <div style="display:grid; gap:24px; align-content:start">
+      <div class="panel">
+        <div class="panel-h"><h2>Teachers</h2><span class="btn btn-ghost"><svg class="i " width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M12 5v14"/></svg>Add teacher</span></div>
+        <table>
+          <tr><th>Name</th><th>Designation</th><th>Priority</th><th>Load</th><th>Availability</th></tr>
+          <tr class="sel"><td><b>Dr Demo 017</b></td><td>Associate Professor</td><td><span class="prio">High</span></td>
+            <td><span class="load"><i style="width:88%"></i></span> 14 of 16</td><td><span class="thumb"><i class="p"></i><i class="p"></i><i class="p"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="a"></i><i class="a"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="a"></i><i class="u"></i><i class="p"></i><i class="p"></i><i class="p"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="u"></i><i class="u"></i><i class="u"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="a"></i><i class="a"></i><i class="u"></i><i class="u"></i><i class="u"></i><i class="u"></i><i class="u"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i></span></td></tr>
+          <tr><td><b>Dr Demo 042</b></td><td>Guest Faculty</td><td><span class="prio" style="background:var(--surface-2);color:var(--text-muted)">Normal</span></td>
+            <td><span class="load warn"><i style="width:100%"></i></span> 9 of 8</td><td><span class="thumb"><i class="u"></i><i class="u"></i><i class="u"></i><i class="u"></i><i class="u"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="u"></i><i class="u"></i><i class="u"></i><i class="u"></i><i class="u"></i><i class="u"></i><i class="u"></i><i class="u"></i><i class="u"></i><i class="u"></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class=""></i><i class="u"></i><i class="u"></i><i class="u"></i><i class="u"></i><i class="u"></i><i class="u"></i><i class="u"></i><i class="u"></i><i class="u"></i><i class="u"></i></span></td></tr>
+        </table>
+      </div>
+      <div class="panel">
+        <div class="btnrow">
+          <span class="btn btn-primary"><svg class="i " width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m21.64 3.64-1.28-1.28a1.21 1.21 0 0 0-1.72 0L2.36 18.64a1.21 1.21 0 0 0 0 1.72l1.28 1.28a1.2 1.2 0 0 0 1.72 0L21.64 5.36a1.2 1.2 0 0 0 0-1.72"/><path d="m14 7 3 3"/><path d="M5 6v4"/><path d="M19 14v4"/><path d="M10 2v2"/><path d="M7 8H3"/><path d="M21 16h-4"/><path d="M11 3H9"/></svg>Generate timetable</span>
+          <span class="btn btn-secondary"><svg class="i " width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 22a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h8a2.4 2.4 0 0 1 1.704.706l3.588 3.588A2.4 2.4 0 0 1 20 8v12a2 2 0 0 1-2 2z"/><path d="M14 2v5a1 1 0 0 0 1 1h5"/><path d="M12 18v-6"/><path d="m9 15 3 3 3-3"/></svg>Export</span>
+          <span class="btn btn-ghost">Cancel</span>
+          <span class="btn btn-danger">Delete hall</span>
+          <span class="btn btn-disabled">Publish</span>
+          <span class="btn btn-secondary btn-focus">Focused</span>
+        </div>
+      </div>
+    </div>
+    <div style="display:grid; gap:24px; align-content:start">
+      <div class="panel type">
+        <div class="t1">Who teaches what</div>
+        <div class="t2">M.Com Sem III, Section B</div>
+        <p>Covers 17 combinations and 124 students (estimated) in Sections A and B. 3 periods a week, as 2+1.</p>
+        <div class="nums"><span>08:25</span><span>09:20</span><span>10:15</span><span>10:25</span><span>11:20</span></div>
+        <div class="codes" style="margin-top:6px"><span>BF3F5I5</span><span>CF3F5I5</span><span>AFM</span><span>Il1 O0</span></div>
+      </div>
+      <div class="panel">
+        <div class="panel-h"><h2>Unplaced</h2><span class="subtle">3 sessions</span></div>
+        <div class="tray">
+          <div class="traycard" style="--c-bar: var(--cat-4); --c-tint: var(--cat-4-tint); --c-text: var(--cat-4-text);"><div><span class="code">DC 3.9</span> Demo Audit, L(2)<div class="meta">2 possible slots left</div></div><span class="btn btn-secondary">Auto-place</span></div>
+          <div class="traycard" style="--c-bar: var(--cat-2); --c-tint: var(--cat-2-tint); --c-text: var(--cat-2-text);"><div><span class="code">DC 3.5</span> Demo Marketing, L(1)<div class="meta">6 possible slots left</div></div><span class="btn btn-secondary">Auto-place</span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</body></html>
